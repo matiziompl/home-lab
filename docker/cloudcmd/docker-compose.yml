@@ -1,0 +1,17 @@
+services:
+  cloudcmd:
+    image: coderaiser/cloudcmd:latest
+    container_name: cloudcmd
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - CLOUDCMD_ROOT=/mnt/fs/home/mateusz
+      - CLOUDCMD_AUTH=true
+      - CLOUDCMD_USERNAME=mateusz
+      - CLOUDCMD_PASSWORD=${CLOUDCMD_PASSWORD}
+      - CLOUDCMD_TERMINAL=true
+      - CLOUDCMD_CONSOLE=true
+    volumes:
+      - /:/mnt/fs
+      - ./data:/root

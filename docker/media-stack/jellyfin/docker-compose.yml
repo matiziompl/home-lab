@@ -1,0 +1,15 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    environment:
+      - TZ=Europe/Warsaw
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - /home/mateusz/media:/media:ro
+    devices:
+      - /dev/dri:/dev/dri

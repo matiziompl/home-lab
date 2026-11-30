@@ -1,0 +1,22 @@
+services:
+  normalizeusz:
+    build: .
+    container_name: normalizeusz
+    image: normalizeusz:2.3
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Warsaw
+      - DEBOUNCE_SECONDS=5
+      - INITIAL_SCAN=true
+      - MAX_THREADS=1
+      - ALBUM_FILL_ENABLED=true
+      - RETRY_DELAY_SECONDS=30
+      - NORMALIZATION_QUEUE_DIR=/normalization
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
+    volumes:
+      - /home/mateusz/media/music:/music:rw
+      # Downloadeusz integration: mount the same host folder there.
+      # Create it first and allow both containers' UID:GID to write to it.
+      - ${HOME}/spotdl/normalization:/normalization:rw

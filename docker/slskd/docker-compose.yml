@@ -1,0 +1,22 @@
+services:
+      slskd:
+        image: slskd/slskd:latest
+        container_name: slskd
+        ports:
+          - "5030:5030"
+          - "50300:50300"
+        user: "1000:1000"
+        environment:
+          - SLSKD_REMOTE_CONFIGURATION=true
+          - SLSKD_DOWNLOADS_DIR=/downloads
+          - SLSKD_INCOMPLETE_DIR=/incomplete
+          - SLSKD_SHARED_DIR=/music
+        volumes:
+          - ./data:/app
+          # Gotowe pobrania (widziane przez Downloadeusza do uporządkowania):
+          - /home/mateusz/media/slskd/complete:/downloads
+          # Pobierane w trakcie (niedokończone):
+          - /home/mateusz/media/slskd/incomplete:/incomplete
+          # Twoja główna biblioteka muzyki (tylko do odczytu / udostępniania w sieci Soulseek):
+          # - /home/mateusz/media/music:/music:ro
+        restart: unless-stopped

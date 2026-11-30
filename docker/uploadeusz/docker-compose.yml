@@ -1,0 +1,23 @@
+services:
+  uploadeusz:
+    build: .
+    image: uploadeusz:latest
+    container_name: uploadeusz
+    restart: unless-stopped
+    ports:
+      - "8800:8000"
+    volumes:
+      - ~/workspace/uploads:/workspace/uploads
+      - ./data:/app/data
+      - ~/media/wallpapers:/app/wallpapers:ro
+    environment:
+      - UPLOAD_DIR=/workspace/uploads
+      - DATA_DIR=/app/data
+      - FRONTEND_DIR=/app/frontend
+      - WALLPAPERS_DIR=/app/wallpapers
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/config')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

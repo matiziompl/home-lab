@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*_accounts.txt
+*.key
+*.pem
+*.db
+*.sqlite*
+*.log
+youtube_cookies.txt
+**/config/
+**/cache/
+**/data/
+**/backups/
+**/extraConfigs/
+**/beszel_*/
